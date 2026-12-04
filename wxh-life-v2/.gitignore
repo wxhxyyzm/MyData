@@ -1,0 +1,18 @@
+node_modules/
+dist/
+site/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# ── 本地数据与配置：绝不入库 ────────────────────────────────
+# 数据快照、工作区日志与一次性脚本可能包含个人内容或凭据，
+# 一旦推送到远程就很难彻底清除。
+backups/
+.workbuddy/
+scripts/
+
+# 部署平台标记文件、本地工具配置
+.wbapp_*.genie
+*.local.json

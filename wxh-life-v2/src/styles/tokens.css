@@ -1,0 +1,133 @@
+/* ─────────────────────────────────────────────────────────────
+   设计令牌
+   字体栈：中文优先的系统字体（不依赖任何外部 CDN）
+   响应式断点：sm 640 / md 768 / lg 1024 / xl 1280
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* 标题：中文宋体 + 拉丁 Georgia，书卷质感 */
+  --font-display: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "STSong", Georgia, "SimSun", serif;
+  /* 正文：苹方 / 思源黑体 / 微软雅黑，覆盖全平台 */
+  --font-body: "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "微软雅黑", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* 等宽：日期、数值、计数对齐 */
+  --font-mono: "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+
+  /* ───────────────────────────────────────────────────────────
+     字号刻度（移动优先，桌面端在断点里整体收紧一档）
+
+     组件只允许引用这里的语义档位，不再自己挑像素值 ——
+     之前全站散落着 19 种字号（10/11/12/13/14/15/16/17/18/19/
+     20/24/26/27/28/42/44/54），同一个角色换个页面就变一个值，
+     手机上一个界面里能同时出现七八种，视觉上就"花"了。
+     ─────────────────────────────────────────────────────────── */
+  --fs-2xs: 11px; /* 微型标签：mono 大写分组名、徽标、图表刻度 */
+  --fs-xs: 13px; /* 元信息：计数、日期、次要说明 */
+  --fs-sm: 14px; /* 小正文：提示语、列表次要行 */
+  --fs-base: 15px; /* 正文 */
+  --fs-md: 16px; /* 强调正文、按钮、重点句 */
+  --fs-lg: 18px; /* 卡片标题、小节标题 */
+  --fs-xl: 21px; /* 区块标题、抽屉标题 */
+  --fs-2xl: 30px; /* 大数字、页面级大标题 */
+  --fs-3xl: 52px; /* 巨型数字 */
+
+  /* 数字与 emoji 单独成档：它们是图形而非文字，不该跟着正文字号走 */
+  --fs-num-sm: 24px; /* 表单里的内联数字输入（组数 × 次数） */
+  --fs-emoji-sm: 17px; /* 行内 emoji */
+  --fs-emoji-md: 24px; /* 列表头像、选择器 emoji */
+  --fs-emoji-lg: 32px; /* 卡片主图标 */
+  --fs-emoji-xl: 40px; /* 空状态大图 */
+
+  /* 输入框必须单独一档：移动端要 ≥16px，否则 iOS 聚焦时会自动放大整页 */
+  --fs-input: 16px;
+
+  /* 动效 */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 0.15s;
+  --duration-base: 0.25s;
+  --dur-page: 0.34s;
+
+  /* 布局常量：与 AppShell 保持一致 */
+  --sidebar-w: 240px;
+  /* 内容区上限。太宽会让文字行长失控、卡片变扁，反而不像"成品" */
+  --content-max: 940px;
+  --content-wide: 1180px;
+  --nav-h: 56px;
+
+  /* 中性主题（大厅） */
+  --bg: #fafaf7;
+  --bg-card: #ffffff;
+  --ink: #1a1a1a;
+  --ink-soft: #555555;
+  --ink-faint: #999999;
+  --accent: #1a1a1a;
+  --accent-soft: #f0efe9;
+  --line: #e8e6e0;
+}
+
+/* 桌面端：同一套档位整体收紧一档。
+   断点与 useIsDesktop() 保持一致（768px），否则会出现
+   "JS 认为是桌面、CSS 认为是移动"的错位。 */
+@media (min-width: 768px) {
+  :root {
+    --fs-2xs: 10px;
+    --fs-xs: 12px;
+    --fs-sm: 13px;
+    --fs-base: 14px;
+    --fs-md: 15px;
+    --fs-lg: 17px;
+    --fs-xl: 19px;
+    --fs-2xl: 26px;
+    --fs-3xl: 44px;
+    --fs-num-sm: 22px;
+    --fs-emoji-sm: 16px;
+    --fs-emoji-md: 21px;
+    --fs-emoji-lg: 26px;
+    --fs-emoji-xl: 34px;
+    --fs-input: 15px;
+  }
+}
+
+/* 健身房主题 */
+[data-room="gym"] {
+  --bg: #f9f5f0;
+  --bg-card: #ffffff;
+  --ink: #2a241c;
+  --ink-soft: #6b6055;
+  --ink-faint: #a59a8c;
+  --accent: #c8553a;
+  --accent-soft: #f5ddd3;
+  --accent-2: #5a7a4e;
+  --accent-2-soft: #c9d8c0;
+  --line: #e8e0d4;
+}
+
+/* 玄关主题 */
+[data-room="foyer"] {
+  --bg: #fffbeb;
+  --bg-card: #ffffff;
+  --ink: #1c1400;
+  --ink-soft: #57400b;
+  --ink-faint: #9b7e3a;
+  --accent: #b45309;
+  --accent-soft: #fef3c7;
+  --line: #fde68a;
+}
+
+/* 书房主题（内部 id 仍为 diary） */
+[data-room="diary"] {
+  --bg: #f5f6fc;
+  --bg-card: #ffffff;
+  --ink: #191c2e;
+  --ink-soft: #4c5168;
+  --ink-faint: #8b91ad;
+  --accent: #5b6ee1;
+  --accent-soft: #e3e8ff;
+  --line: #e4e7f4;
+}

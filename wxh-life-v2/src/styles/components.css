@@ -1,0 +1,270 @@
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ── 文字层级 ─────────────────────────────────────────────────
+   全站只用这几档。组件里不要再写 fontSize: <数字> ——
+   值统一在 tokens.css 的 --fs-* 里，改一处全站生效。
+   ───────────────────────────────────────────────────────────── */
+.t-2xs { font-size: var(--fs-2xs); }
+.t-xs { font-size: var(--fs-xs); }
+.t-sm { font-size: var(--fs-sm); }
+.t-base { font-size: var(--fs-base); }
+.t-md { font-size: var(--fs-md); }
+.t-lg { font-size: var(--fs-lg); }
+.t-xl { font-size: var(--fs-xl); }
+.t-2xl { font-size: var(--fs-2xl); }
+.t-3xl { font-size: var(--fs-3xl); }
+
+/* 分组小标签。
+   之前这个角色有 11 种 className 拼法和 5 种字距，现在收敛成一个。 */
+.label {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 10px 30px rgba(20, 20, 20, 0.04);
+}
+
+/* 可点击卡片的悬停微反馈 */
+a.card:hover,
+button.card:hover,
+.card.is-hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(20, 20, 20, 0.06), 0 18px 44px rgba(20, 20, 20, 0.08);
+}
+
+/* 有底部 Tab 的页面统一留出安全区，避免内容被遮挡 */
+.pb-safe-nav {
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+}
+
+.input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-input);
+  outline: none;
+  padding: 10px 0;
+  transition: border-color 0.15s ease;
+}
+
+.input:focus {
+  border-color: var(--accent);
+}
+
+.btn-primary,
+.btn-ghost {
+  align-items: center;
+  border-radius: 14px;
+  display: inline-flex;
+  font-weight: 600;
+  gap: 8px;
+  justify-content: center;
+  min-height: 0;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 14px 20px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary:active,
+.btn-ghost:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  background: var(--line);
+  color: var(--ink-faint);
+  cursor: not-allowed;
+  opacity: 1;
+  transform: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  color: var(--ink);
+  padding: 12px 18px;
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+
+.chip {
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+  padding: 8px 14px;
+  transition: all 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--ink);
+}
+
+.chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.tab-btn {
+  flex: 1;
+  min-height: 52px;
+  padding: 8px 4px;
+  background: transparent;
+  border: none;
+  align-items: center;
+  color: var(--ink-faint);
+  display: inline-flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  gap: 3px;
+  justify-content: center;
+  position: relative;
+  border-radius: 12px;
+  transition: color var(--duration-fast) var(--ease), background var(--duration-fast) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab-btn:active {
+  background: var(--accent-soft);
+}
+
+.tab-btn.active {
+  color: var(--accent);
+}
+
+.tab-dot {
+  background: transparent;
+  border-radius: 999px;
+  height: 4px;
+  width: 4px;
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: background var(--duration-fast) var(--ease);
+}
+
+.tab-btn.active .tab-dot {
+  background: var(--accent);
+}
+
+.toast {
+  background: var(--ink);
+  border-radius: 999px;
+  bottom: 100px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  color: var(--bg);
+  left: 50%;
+  max-width: calc(100vw - 40px);
+  padding: 10px 20px;
+  position: fixed;
+  transform: translateX(-50%);
+  z-index: 100;
+}
+
+.animate-in {
+  animation: slide-fade-in var(--dur-page) var(--ease-out);
+}
+
+/* 页面切换：移动端用横向推入，贴近原生 App 的转场方向感；
+   桌面端保持轻量的纵向淡入，避免大屏上横向位移显得晃。 */
+@keyframes page-in-x {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .animate-in {
+    animation: page-in-x var(--dur-page) var(--ease-out);
+  }
+}
+
+/* 骨架屏：统一走 --line 的中性底色，两个房间主题下都协调 */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--line), var(--bg-card) 20%) 0%,
+    color-mix(in srgb, var(--line), var(--bg-card) 78%) 50%,
+    color-mix(in srgb, var(--line), var(--bg-card) 20%) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+
+@keyframes slide-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.paper-texture {
+  background-image:
+    radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--accent), transparent 96%) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--ink-soft), transparent 96%) 0%, transparent 50%);
+}
+

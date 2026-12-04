@@ -1,0 +1,88 @@
+@import './tokens.css';
+@import './components.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  transition: background var(--duration-base) var(--ease), color var(--duration-base) var(--ease);
+  overscroll-behavior-y: none;
+  /* 中文小字号下开启抗锯齿优化与字形连字，观感更"纸感"、更少毛刺 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* iOS 上输入框字号小于 16px 会自动放大整页。
+   --fs-input 移动端固定 16px，桌面端才收到 15px。 */
+input,
+select,
+textarea {
+  font-size: var(--fs-input);
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 移动端点击反馈统一 */
+button:active,
+a:active {
+  opacity: 0.72;
+}
+
+/* 保证主要可点元素达到 44px 最小点击区 */
+.btn-primary,
+.btn-ghost {
+  min-height: 44px;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

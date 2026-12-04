@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# 本仓库的根目录是 D:/myapp，日常也可能从仓库根提交。
+# 这里转交给子项目里的实际检查脚本，保证两种工作目录下都能拦住。
+exec bash "$(git rev-parse --show-toplevel)/wxh-life-v2/.githooks/pre-commit" "$@"

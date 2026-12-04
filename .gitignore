@@ -1,0 +1,20 @@
+﻿node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+.wrangler
+.dist
+.out
+
+# 本地工具 / 编辑器配置（可能含本机绝对路径）
+.claude/settings.local.json
+*.local.json
+
+# 本地数据、备份与构建产物
+backups/
+.workbuddy/
+site/
+dist/
+*.log
+

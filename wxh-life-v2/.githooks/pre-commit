@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# 提交前拦截：本仓库已公开，私密文件一旦推送就很难撤回。
+# npm install 会通过 prepare 脚本设置 core.hooksPath=.githooks 自动启用。
+set -u
+
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+
+# 1) 明确不该入库的路径；.env.example 是占位示例，放行
+blocked=$(printf '%s\n' "$staged" \
+  | grep -Ev '(^|/)\.env\.example$' \
+  | grep -Ei '(^|/)\.env(\.|$)|(^|/)backups/|(^|/)\.workbuddy/|(^|/)site/|(^|/)dist/|(^|/)scripts/|\.local\.json$|\.(pem|key|p12|pfx)$|(^|/)id_rsa$' || true)
+
+if [ -n "$blocked" ]; then
+  echo "✗ 以下文件不允许提交进公开仓库：" >&2
+  printf '  %s\n' "$blocked" >&2
+  echo "  确认无误后可临时用 git commit --no-verify 绕过。" >&2
+  exit 1
+fi
+
+# 2) 暂存内容里疑似真实凭据；占位示例不会命中
+leaks=$(git diff --cached --diff-filter=ACM \
+  | grep -E '^\+[^+].*(eyJ[A-Za-z0-9_-]{20,}|[a-z0-9]{20}\.supabase\.co|wbapp_[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY)' || true)
+
+if [ -n "$leaks" ]; then
+  echo "✗ 暂存内容里疑似包含真实凭据，请先脱敏：" >&2
+  printf '%s\n' "$leaks" | head -5 >&2
+  exit 1
+fi
+
+exit 0
